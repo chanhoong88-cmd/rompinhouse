@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Frame from '../components/Frame.astro';
+import PageHero from '../components/PageHero.astro';
+import { frames, galleryPage } from '../content/gallery';
+import { seo } from '../content/seo';
+---
+
+<Base title={seo.gallery.title} description={seo.gallery.description} path={seo.gallery.path} breadcrumb={galleryPage.crumb}>
+  <PageHero crumb={galleryPage.crumb} eyebrow={galleryPage.eyebrow} title={galleryPage.title} lede={galleryPage.lede} />
+  <section class="band">
+    <div class="wrap">
+      <p class="lead">{galleryPage.note}</p>
+      <div class="gallery">
+        {frames('gallery').map((item) => <Frame item={item} sizes="(min-width: 720px) 46vw, 100vw" />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

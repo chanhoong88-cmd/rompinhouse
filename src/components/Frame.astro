@@ -1,0 +1,30 @@
+---
+import EmptyFrame from './EmptyFrame.astro';
+import Photo from './Photo.astro';
+import type { GalleryItem } from '../content/gallery';
+
+interface Props {
+  item: GalleryItem;
+  sizes?: string;
+  priority?: boolean;
+  bare?: boolean;
+}
+
+const { item, sizes, priority = false, bare = false } = Astro.props;
+---
+
+{
+  item.kind === 'photo' ? (
+    <Photo
+      id={item.id}
+      alt={item.alt}
+      caption={item.caption}
+      sizes={sizes}
+      priority={priority}
+      bare={bare}
+      position={item.position}
+    />
+  ) : (
+    <EmptyFrame title={item.title} note={item.note} />
+  )
+}

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Frame from '../components/Frame.astro';
+import PageHero from '../components/PageHero.astro';
+import { frames } from '../content/gallery';
+import { kitchen } from '../content/kitchen';
+import { seo } from '../content/seo';
+---
+
+<Base title={seo.kitchen.title} description={seo.kitchen.description} path={seo.kitchen.path} breadcrumb={kitchen.crumb}>
+  <PageHero crumb={kitchen.crumb} eyebrow={kitchen.eyebrow} title={kitchen.title} lede={kitchen.lede} />
+  <section class="band">
+    <div class="wrap">
+      <div class="lead prose">
+        {kitchen.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="gallery">
+        {frames('kitchen').map((item) => <Frame item={item} sizes="(min-width: 800px) 46vw, 100vw" />)}
+      </div>
+      <h2 style="margin-top:72px">{kitchen.stepsHeading}</h2>
+      <ol class="seq">
+        {
+          kitchen.steps.map((step, index) => (
+            <li>
+              <b>{String(index + 1).padStart(2, '0')}</b>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="lead" style="margin-top:36px">{kitchen.chefNote} {kitchen.note}</p>
+    </div>
+  </section>
+  <CtaBand title="Bring the herb garden to your table." text={kitchen.note} />
+</Base>

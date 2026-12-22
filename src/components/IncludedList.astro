@@ -1,0 +1,25 @@
+---
+import { included } from '../content/services';
+
+interface Props {
+  style?: string;
+}
+
+const { style } = Astro.props;
+---
+
+<div class="included" style={style}>
+  <h2>{included.heading}</h2>
+  <div class="included-cols">
+    {
+      [included.withStay, included.onRequest].map((group) => (
+        <div>
+          <h3>{group.title}</h3>
+          <ul class="ticks">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</div>

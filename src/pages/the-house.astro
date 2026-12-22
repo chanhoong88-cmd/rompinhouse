@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FactStrip from '../components/FactStrip.astro';
+import Frame from '../components/Frame.astro';
+import Hero from '../components/Hero.astro';
+import IncludedList from '../components/IncludedList.astro';
+import { photos } from '../content/gallery';
+import { bedrooms, house } from '../content/house';
+import { facts } from '../content/site';
+import { seo } from '../content/seo';
+
+const hero = photos('house')[0];
+const living = photos('home-reading')[0];
+const kitchen = photos('kitchen').find((item) => item.id === 'kitchen-counter') ?? photos('kitchen')[0];
+const bedroomPhotos = photos('house').filter((item) => item.id.startsWith('bedroom-'));
+---
+
+<Base title={seo.house.title} description={seo.house.description} path={seo.house.path}>
+  <Hero label={house.eyebrow} title={house.title} text={house.lede}>
+    <Frame slot="media" item={hero} bare priority sizes="100vw" />
+    <a slot="actions" class="btn btn-line" href="https://booknow.accelgroup.asia/book" target="_blank" rel="noopener noreferrer">Reserve the house<span class="sr-only"> (opens in a new tab)</span></a>
+    <Fragment slot="foot">
+      <span>One house, one family or group</span>
+      <span>{facts.ensuiteLabel}</span>
+    </Fragment>
+  </Hero>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="two">
+        <div class="head-block">
+          <div class="label">{house.introLabel}</div>
+          <h2>{house.introHeading}</h2>
+        </div>
+        <div class="lead prose">
+          {house.intro.map((paragraph) => <p>{paragraph}</p>)}
+          <p>{facts.ensuiteDetail}</p>
+        </div>
+      </div>
+      <FactStrip />
+      <IncludedList />
+    </div>
+  </section>
+
+  <section class="band story" aria-labelledby="story-heading">
+    <div class="wrap">
+      <div class="story-inner">
+        <span class="story-rule" aria-hidden="true"></span>
+        <h2 id="story-heading">{house.story.heading}</h2>
+        {house.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="story-close">{house.story.closing}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="two" style="align-items:start">
+        <div class="head-block">
+          <div class="label">{house.character.label}</div>
+          <h2>{house.character.heading}</h2>
+        </div>
+        <div class="lead"><p>{house.character.text}</p></div>
+      </div>
+
+      <div class="feature">
+        <Frame item={living} sizes="(min-width: 860px) 48vw, 100vw" />
+        <div class="txt">
+          <div class="label">{house.living.label}</div>
+          <h2>{house.living.heading}</h2>
+          <p>{house.living.text}</p>
+          <a class="more" href={house.living.link.href}>{house.living.link.label}</a>
+        </div>
+      </div>
+
+      <div class="feature rev">
+        <Frame item={kitchen} sizes="(min-width: 860px) 48vw, 100vw" />
+        <div class="txt">
+          <div class="label">{house.kitchen.label}</div>
+          <h2>{house.kitchen.heading}</h2>
+          {house.kitchen.text.map((paragraph) => <p>{paragraph}</p>)}
+          <a class="more" href={house.kitchen.link.href}>{house.kitchen.link.label}</a>
+        </div>
+      </div>
+
+      <div class="block-title">
+        <div class="label">Where everyone sleeps</div>
+        <h2>{house.sleepHeading}</h2>
+        <p>{house.mainNote}</p>
+      </div>
+      <div class="rooms">
+        {
+          bedrooms.map((room, i) => (
+            <article class={`room ${['room-rosie', 'room-daisy', 'room-lavender'][i] ?? ''}`.trim()}>
+              <div class="meta">
+                <h3>{room.name}</h3>
+                <span>{room.room} &middot; Ensuite</span>
+              </div>
+              <p class="bed">{room.beds}</p>
+              <p>{room.extra}.</p>
+            </article>
+          ))
+        }
+      </div>
+      <article class="room room-wide">
+        <div class="meta">
+          <h3>{house.outsideHeading}</h3>
+          <span>Ensuite</span>
+        </div>
+        <p>{house.outside}</p>
+        <p>{house.extraNote}</p>
+      </article>
+
+      <div class="feature bedrooms-feature">
+        <div class="txt">
+          <div class="label">Bedrooms</div>
+          <h2>Photographs of the bedrooms.</h2>
+          <p>{house.photosNote}</p>
+        </div>
+        <div class="stack bedroom-photos">
+          {bedroomPhotos.map((item) => <Frame item={item} sizes="(min-width: 860px) 23vw, 100vw" />)}
+        </div>
+      </div>
+
+      <div class="two" style="margin-top:clamp(56px, 8vw, 104px); align-items:start">
+        <div class="head-block">
+          <div class="label">{house.garden.label}</div>
+          <h2>{house.garden.heading}</h2>
+        </div>
+        <div class="lead">
+          <p>{house.garden.text}</p>
+          <p style="margin-top:16px"><a class="more" href={house.garden.link.href}>{house.garden.link.label}</a></p>
+        </div>
+      </div>
+
+      <div class="two" style="margin-top:clamp(56px, 8vw, 104px); align-items:start">
+        <div class="head-block">
+          <div class="label">{house.surroundings.label}</div>
+          <h2>{house.surroundings.heading}</h2>
+        </div>
+        <div class="lead">
+          {house.surroundings.text.map((paragraph) => <p>{paragraph}</p>)}
+          <p style="margin-top:16px"><a class="more" href={house.surroundings.link.href}>{house.surroundings.link.label}</a></p>
+        </div>
+      </div>
+
+      <aside class="callout" style="margin-top:clamp(56px, 8vw, 104px)">
+        <h2>{house.bookingTitle}</h2>
+        <p>{house.booking}</p>
+        <p>Sleeps {facts.sleepsStandard} as standard, up to {facts.sleepsMax} with floor mattresses.</p>
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

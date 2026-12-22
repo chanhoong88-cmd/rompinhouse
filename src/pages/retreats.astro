@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Frame from '../components/Frame.astro';
+import Hero from '../components/Hero.astro';
+import Link from '../components/Link.astro';
+import { frames } from '../content/gallery';
+import { retreats } from '../content/retreats';
+import { whatsappHref } from '../content/site';
+import { seo } from '../content/seo';
+
+const hero = frames('retreats')[0];
+const retreatHref = whatsappHref(retreats.ctaMessage);
+---
+
+<Base title={seo.retreats.title} description={seo.retreats.description} path={seo.retreats.path}>
+  <Hero label="Retreats" title={retreats.title} text={retreats.lede}>
+    <Frame slot="media" item={hero} bare priority sizes="100vw" />
+    <Link slot="actions" class="btn btn-wa" href={retreatHref}>{retreats.cta}</Link>
+  </Hero>
+  <section class="band">
+    <div class="wrap">
+      <p class="lead">{retreats.intro}</p>
+      <div class="groups">
+        {
+          retreats.groups.map((group) => (
+            <article class="group">
+              <h2>{group.title}</h2>
+              <p>{group.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="two" style="margin-top:64px; align-items:start">
+        <div class="head-block">
+          <div class="label">Retreats and workshops</div>
+          <h2>{retreats.includedHeading}</h2>
+        </div>
+        <div>
+          <ul class="ticks">
+            {retreats.included.map((item) => <li>{item}</li>)}
+          </ul>
+          <p style="margin-top:28px"><Link class="btn btn-wa" href={retreatHref}>{retreats.cta}</Link></p>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:40px">{retreats.close}</p>
+    </div>
+  </section>
+  <CtaBand title="Tell us who is coming." text={retreats.close} />
+</Base>

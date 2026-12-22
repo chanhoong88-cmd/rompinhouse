@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Frame from '../components/Frame.astro';
+import PageHero from '../components/PageHero.astro';
+import { frames } from '../content/gallery';
+import { experiences } from '../content/experiences';
+import { seo } from '../content/seo';
+---
+
+<Base title={seo.experiences.title} description={seo.experiences.description} path={seo.experiences.path} breadcrumb={experiences.crumb}>
+  <PageHero crumb={experiences.crumb} eyebrow={experiences.eyebrow} title={experiences.title} lede={experiences.lede} />
+  <section class="band">
+    <div class="wrap">
+      <div class="two">
+        <div class="head-block">
+          <div class="label">Accel Collection hosting</div>
+          <h2>{experiences.hosting.heading}</h2>
+        </div>
+        <div class="lead">
+          {experiences.hosting.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      <p class="lead" style="margin-top:40px">{experiences.intro}</p>
+      {
+        experiences.items.map((item, index) => (
+          <div class:list={['feature', index % 2 === 1 && 'rev']} id={item.id}>
+            <div class="stack">
+              {frames(item.slot).map((frame) => (
+                <Frame item={frame} sizes="(min-width: 860px) 46vw, 100vw" />
+              ))}
+            </div>
+            <div class="txt">
+              <h2>{item.title}</h2>
+              {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </div>
+        ))
+      }
+      <div class="two" style="margin-top:72px; align-items:start">
+        <div class="head-block">
+          <div class="label">{experiences.shaped.label}</div>
+          <h2>{experiences.shaped.heading}</h2>
+        </div>
+        <div class="lead">
+          <p>{experiences.shaped.text}</p>
+          <p>{experiences.shaped.note}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Tell us what you would like to add." text={experiences.intro} />
+</Base>

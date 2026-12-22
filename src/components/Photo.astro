@@ -1,0 +1,35 @@
+---
+import manifest from '../content/photo-manifest.json';
+
+interface Props {
+  id: string;
+  alt: string;
+  caption?: string;
+  sizes?: string;
+  priority?: boolean;
+  bare?: boolean;
+  position?: string;
+}
+
+const { id, alt, caption, sizes = '(min-width: 900px) 50vw, 100vw', priority = false, bare = false, position } = Astro.props;
+const item = manifest[id as keyof typeof manifest];
+if (!item) throw new Error(`Missing photo "${id}". Run npm run build so the WebP files are made.`);
+const src = (width: number) => `/photos/${id}-${width}.webp`;
+const srcset = item.widths.map((width) => `${src(width)} ${width}w`).join(', ');
+---
+
+<figure class:list={[bare ? 'bare' : 'shot']}>
+  <img
+    src={src(item.widths[item.widths.length - 1])}
+    srcset={srcset}
+    sizes={sizes}
+    alt={alt}
+    width={item.width}
+    height={item.height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+    style={position ? `object-position:${position}` : undefined}
+  />
+  {!bare && caption && <figcaption>{caption}</figcaption>}
+</figure>

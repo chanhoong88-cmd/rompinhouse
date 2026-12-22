@@ -1,0 +1,21 @@
+---
+import Link from './Link.astro';
+import { facts, whatsappHref } from '../content/site';
+import { needToKnow } from '../content/services';
+
+interface Props {
+  style?: string;
+}
+
+const { style } = Astro.props;
+---
+
+<div class="included need" style={style}>
+  <h2>{needToKnow.heading}</h2>
+  <ul class="ticks">
+    <li>Enquiries go through WhatsApp: <Link href={whatsappHref()}>{facts.whatsappDisplay}</Link>.</li>
+    <li>Rompin House is booked as one house for one family or group: 8 guests, or up to 11 with floor mattresses.</li>
+    <li>Dates can also be checked at <Link href={facts.links.availability}>booknow.accelgroup.asia/book</Link>.</li>
+    <li>Your personal host replies with availability and rates.</li>
+  </ul>
+</div>

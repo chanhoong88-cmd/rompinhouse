@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import FactStrip from '../components/FactStrip.astro';
+import Frame from '../components/Frame.astro';
+import Link from '../components/Link.astro';
+import NeedToKnow from '../components/NeedToKnow.astro';
+import PageHero from '../components/PageHero.astro';
+import { book } from '../content/book';
+import { frames } from '../content/gallery';
+import { facts, whatsappHref } from '../content/site';
+import { seo } from '../content/seo';
+---
+
+<Base title={seo.book.title} description={seo.book.description} path={seo.book.path} breadcrumb={book.crumb}>
+  <PageHero crumb={book.crumb} eyebrow="Enquire" title={book.title} lede={book.lede} />
+  <section class="band">
+    <div class="wrap">
+      <FactStrip detail />
+      <div class="two" style="margin-top:56px; align-items:start">
+        <div>
+          <p class="phone"><Link href={whatsappHref()}>{facts.whatsappDisplay}</Link></p>
+          <Link class="btn btn-wa" href={whatsappHref()}>{book.button}</Link>
+          <h2 style="margin-top:48px">{book.helpTitle}</h2>
+          <ul class="ticks">
+            {book.help.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>{book.secondaryTitle}</h2>
+          <p class="lead" style="margin-top:16px">{book.secondary}</p>
+          <p style="margin-top:16px"><Link class="more" href={facts.links.availability}>{book.secondaryLink}</Link></p>
+          <h2 style="margin-top:48px">{book.alsoTitle}</h2>
+          <ul class="ticks">
+            <li><Link href={facts.links.instagram}>{book.instagramLink} {facts.instagramHandle}</Link></li>
+            <li><Link href={facts.links.facebook}>{book.facebookLink}</Link></li>
+            <li><Link href={facts.links.listing}>{book.listingLink}</Link></li>
+          </ul>
+        </div>
+      </div>
+      <NeedToKnow style="margin-top:56px" />
+      <div style="margin-top:56px">
+        {frames('book').map((item) => <Frame item={item} sizes="(min-width: 900px) 80vw, 100vw" />)}
+      </div>
+    </div>
+  </section>
+</Base>

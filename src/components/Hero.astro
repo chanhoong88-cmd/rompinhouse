@@ -1,0 +1,32 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  titleLines?: string[];
+  /** Marks lines rendered as a small kicker inside the H1 (keeps the H1 search-friendly). */
+  titleLinesStyled?: boolean[];
+  tagline?: string;
+  text?: string;
+}
+
+const { label, title, titleLines, titleLinesStyled, tagline, text } = Astro.props;
+---
+
+<section class="hero warm on-dark">
+  <slot name="media" />
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap hero-copy">
+    {label && <div class="label">{label}</div>}
+    <h1>
+      {titleLines ? titleLines.map((line, i) => <span class={titleLinesStyled?.[i] ? 'h1-kicker' : undefined}>{line}</span>) : title}
+    </h1>
+    {tagline && <p class="tagline">{tagline}</p>}
+    <div class="sub">
+      {text && <p>{text}</p>}
+      <div class="row"><slot name="actions" /></div>
+    </div>
+  </div>
+  <div class="foot-line">
+    <div class="wrap"><slot name="foot" /></div>
+  </div>
+</section>

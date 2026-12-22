@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Link from '../components/Link.astro';
+import PageHero from '../components/PageHero.astro';
+import { faqPage, questions } from '../content/faq';
+import { seo } from '../content/seo';
+
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+}).replace(/</g, '\\u003c');
+---
+
+<Base title={seo.faq.title} description={seo.faq.description} path={seo.faq.path} breadcrumb={faqPage.crumb}>
+  <script slot="head" type="application/ld+json" set:html={faqJsonLd} />
+  <PageHero crumb={faqPage.crumb} eyebrow={faqPage.eyebrow} title={faqPage.title} lede={faqPage.lede} />
+  <section class="band">
+    <div class="wrap">
+      <div class="faq">
+        {
+          questions.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <div class="faq-a">
+                <p>{item.a}</p>
+                {item.links?.map((link) => (
+                  <p><Link href={link.href}>{link.label}</Link></p>
+                ))}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

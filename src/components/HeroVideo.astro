@@ -1,0 +1,58 @@
+---
+/** pv24: Home hero video, phones only (below 700px). Muted autoplay loop, poster from the video's first frame.
+ *  The video source and poster are attached by script only on phones, so tablet/desktop never download them. */
+interface Props {
+  alt: string;
+}
+const { alt } = Astro.props;
+---
+
+<figure class="bare hero-video">
+  <img
+    class="hv-poster"
+    data-src="/video/poster-v2.webp"
+    alt={alt}
+    width="1080"
+    height="1920"
+    decoding="async"
+  />
+  <video
+    class="hv-video"
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+    tabindex="-1"
+    disablepictureinpicture
+  >
+    <source data-src="/video/hero-720-v2.mp4" type="video/mp4" />
+  </video>
+</figure>
+
+<script is:inline>
+  (function () {
+    var fig = document.querySelector('.hero-video');
+    if (!fig) return;
+    var v = fig.querySelector('.hv-video');
+    var poster = fig.querySelector('.hv-poster');
+    var phone = window.matchMedia('(max-width: 699.98px)');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function setup() {
+      if (!phone.matches || v.dataset.loaded) return;
+      v.dataset.loaded = '1';
+      if (poster && poster.dataset.src) poster.src = poster.dataset.src;
+      v.poster = '/video/poster-v2.webp';
+      if (reduce.matches) return; /* reduced motion: poster only, no video download */
+      var s = v.querySelector('source');
+      s.src = s.dataset.src;
+      v.muted = true;
+      v.load();
+      v.autoplay = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    setup();
+    if (phone.addEventListener) phone.addEventListener('change', setup);
+  })();
+</script>

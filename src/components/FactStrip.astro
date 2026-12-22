@@ -1,0 +1,29 @@
+---
+import { facts } from '../content/site';
+
+interface Props {
+  detail?: boolean;
+}
+
+const { detail = false } = Astro.props;
+const items = [
+  { k: 'Stays', v: 'One house, one group' },
+  { k: 'Enquiries', v: 'WhatsApp' },
+  { k: 'Sleeps', v: `${facts.sleepsStandard}, or ${facts.sleepsMax}` },
+  { k: 'Rooms', v: '5 ensuite' },
+];
+---
+
+<div class="facts-block">
+  <dl class="facts">
+    {
+      items.map((item) => (
+        <div>
+          <dt>{item.k}</dt>
+          <dd>{item.v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  {detail && <p class="fact-note">{facts.ensuiteDetail} Message us on WhatsApp {facts.whatsappDisplay} for availability and rates.</p>}
+</div>

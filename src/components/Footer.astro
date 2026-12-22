@@ -1,0 +1,43 @@
+---
+import Link from './Link.astro';
+import { facts, nav, whatsappHref } from '../content/site';
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="mark" href="/"><b>Rompin House</b><small>An Accel Collection Estate</small></a>
+      <p>A private, hosted 1930s colonial bungalow at Fraser's Hill, Pahang. Part of {facts.group}'s {facts.collection}.</p>
+    </div>
+    <div>
+      <h2 class="fh">The house</h2>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/faq/">FAQ</a></li>
+        <li><Link href={facts.links.availability}>Book</Link></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">Enquire</h2>
+      <ul>
+        <li><Link href={whatsappHref()}>WhatsApp {facts.whatsappDisplay}</Link></li>
+        <li><Link href={facts.links.availability}>Check availability</Link></li>
+        <li><Link href={facts.links.listing}>Rompin House listing</Link></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">Contact</h2>
+      <ul>
+        <li><a href={`tel:${facts.telephoneSchema}`}>{facts.whatsappDisplay}</a></li>
+        <li><Link href={facts.links.instagram}>Instagram {facts.instagramHandle}</Link></li>
+        <li><Link href={facts.links.facebook}>Facebook</Link></li>
+        <li><Link href={facts.links.collectionHome}>Accel Collection</Link></li>
+        <li><Link href={facts.links.groupHome}>Accel Group</Link></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© {facts.copyrightYear} Rompin House</span>
+      <span>Fraser's Hill, Pahang</span>
+    </div>
+  </div>
+</footer>

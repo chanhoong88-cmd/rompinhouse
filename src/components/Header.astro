@@ -1,0 +1,42 @@
+---
+import { bookPath, menu, nav } from '../content/site';
+
+const pathname = Astro.url.pathname;
+const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
+---
+
+<header class="head">
+  <div class="wrap">
+    <a class="mark" href="/" aria-current={current === '/' ? 'page' : undefined}>
+      <b>Rompin House</b>
+      <small>An Accel Collection Estate</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a class="btn btn-dark" href={bookPath} target="_blank" rel="noopener noreferrer">Book<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+    <details class="menu">
+      <summary>
+        Menu
+        <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true">
+          <path d="M0 1h18M0 9h18" stroke="currentColor" stroke-width="1.2"></path>
+        </svg>
+      </summary>
+      <div class="menu-panel">
+        {
+          menu.map((item) => (
+            <a href={item.href} aria-current={current === item.href ? 'page' : undefined} {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+    </details>
+  </div>
+</header>

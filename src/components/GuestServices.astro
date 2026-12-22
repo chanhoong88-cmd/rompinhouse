@@ -1,0 +1,73 @@
+---
+import { hostingStandard, services, servicesSection } from '../content/services';
+
+interface Props {
+  heading?: string;
+  paragraphs?: string[];
+  id?: string;
+  standard?: boolean;
+  link?: boolean;
+  style?: string;
+}
+
+// pv30: alt text for each service photo (the five photos share one strip image to stay within the file budget)
+const servicePhotos: Record<string, string> = {
+  'Personal host': 'A host serving drinks to two guests seated on a green sofa.',
+  'Private housekeeping': 'Hands smoothing a quilt on a neatly made bed.',
+  'Garden Kitchen and herb garden to the table': 'Hands picking basil leaves from pots of herbs lined along a sunny windowsill.',
+  'Private chauffeur': 'A chauffeur holding open the door of a black car for a passenger.',
+  'Retreats, workshops and full-villa gatherings': 'An art studio table with an easel and canvases, clay pots of brushes, a paint palette and paint tubes.',
+};
+
+const {
+  heading = servicesSection.heading,
+  paragraphs = [servicesSection.lead],
+  id,
+  standard = true,
+  link = false,
+  style,
+} = Astro.props;
+---
+
+<div class="guest-services" id={id} style={style}>
+  <div class="two">
+    <div class="head-block">
+      <div class="label">{servicesSection.label}</div>
+      <h2>{heading}</h2>
+    </div>
+    <div class="lead">
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+  {/* pv29: one photo per service, photo on top, gold line, title and description below; one row on desktop, stacked on phones */}
+  <div class="svc-cards row1">
+    {
+      services.map((item, index) => (
+        <article class="svc-card">
+          <div class="svc-photo" style={`--i:${index}`}>
+            <img
+              src="/photos/guest-services-strip.webp"
+              alt={servicePhotos[item.title] ?? ''}
+              width={1600}
+              height={400}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))
+    }
+  </div>
+  {
+    standard && (
+      <aside class="callout">
+        <h2>{hostingStandard.heading}</h2>
+        <p>{hostingStandard.text}</p>
+        <p>{hostingStandard.line}</p>
+      </aside>
+    )
+  }
+  {link && <p style="margin-top:28px"><a class="more" href="/plan-your-stay/#guest-services">All guest services</a></p>}
+</div>

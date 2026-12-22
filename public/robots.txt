@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rompinhouse.my/sitemap-index.xml

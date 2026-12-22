@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  note: string;
+}
+const { title, note } = Astro.props;
+---
+
+<figure class="empty">
+  <div class="empty-space" aria-hidden="true"></div>
+  <figcaption>
+    <strong>{title}</strong>
+    <span>{note}</span>
+  </figcaption>
+</figure>

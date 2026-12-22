@@ -1,0 +1,151 @@
+{
+  "hero-dusk": {
+    "width": 1400,
+    "height": 934,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "misty-morning": {
+    "width": 3024,
+    "height": 4032,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "reading-nook": {
+    "width": 3024,
+    "height": 4032,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "breakfast-table": {
+    "width": 3024,
+    "height": 4032,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "breakfast-plate": {
+    "width": 3024,
+    "height": 4032,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "fruit-window": {
+    "width": 3024,
+    "height": 4032,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "kitchen-counter": {
+    "width": 3024,
+    "height": 4032,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "h-hero": {
+    "width": 1400,
+    "height": 933,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "h-house": {
+    "width": 4280,
+    "height": 3210,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "h-kitchen": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "h-reading": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "h-window": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "h-living": {
+    "width": 1400,
+    "height": 787,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "h-mist": {
+    "width": 1120,
+    "height": 1400,
+    "widths": [
+      800,
+      1120
+    ]
+  },
+  "h-breakfast": {
+    "width": 1050,
+    "height": 1400,
+    "widths": [
+      800,
+      1050
+    ]
+  },
+  "h-dining": {
+    "width": 1120,
+    "height": 1400,
+    "widths": [
+      1120
+    ]
+  },
+  "h-accel": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "bedroom-king": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      800
+    ]
+  },
+  "bedroom-twin": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      800
+    ]
+  }
+}

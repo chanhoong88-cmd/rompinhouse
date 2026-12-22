@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Link from '../components/Link.astro';
+import { facts, whatsappHref } from '../content/site';
+import { seo } from '../content/seo';
+---
+
+<Base title={seo.notFound.title} description={seo.notFound.description} path={seo.notFound.path} noindex>
+  <header class="page-head">
+    <div class="wrap narrow">
+      <div class="label">Rompin House</div>
+      <h1>This page is not here.</h1>
+      <p class="lede">The house is still where it was.</p>
+      <div class="row" style="margin-top:28px">
+        <a class="btn btn-dark" href="/">Back to Rompin House</a>
+        <Link class="btn btn-line ink" href={whatsappHref()}>WhatsApp {facts.whatsappDisplay}</Link>
+      </div>
+    </div>
+  </header>
+  <div class="band"></div>
+</Base>

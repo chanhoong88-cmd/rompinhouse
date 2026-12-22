@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FactStrip from '../components/FactStrip.astro';
+import GuestServices from '../components/GuestServices.astro';
+import Photo from '../components/Photo.astro';
+import Hero from '../components/Hero.astro';
+import HeroVideo from '../components/HeroVideo.astro';
+import Link from '../components/Link.astro';
+import { home } from '../content/home';
+import { block2, collectionSection } from '../content/services';
+import { facts, taglineLines, whatsappHref } from '../content/site';
+import { seo } from '../content/seo';
+
+---
+
+<Base title={seo.home.title} description={seo.home.description} path={seo.home.path}>
+  <Hero
+    title="Rompin House, Fraser's Hill"
+    titleLines={["Rompin House · Fraser's Hill", ...taglineLines]}
+    titleLinesStyled={[true, false]}
+  >
+    <Fragment slot="media">
+      {/* pv24: original pv23 cottage photo on tablet/desktop (700px and wider); video hero on phones only */}
+      <div class="hero-photo">
+        <Photo id={home.heroPhoto.id} alt={home.heroPhoto.alt} position={home.heroPhoto.position} bare priority sizes="100vw" />
+      </div>
+      <HeroVideo alt={home.heroPhoto.alt} />
+    </Fragment>
+  </Hero>
+  <div class="hero-foot">
+    <div class="wrap"><span>By private enquiry</span><a href="#accel-collection">Part of Accel Collection</a></div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="two">
+        <div class="head-block">
+          <div class="label">The stay</div>
+          <h2>{home.stayHeading}</h2>
+        </div>
+        <div class="lead">
+          {home.intro.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      <FactStrip detail />
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="label">{home.highlightHeading}</div>
+      <div class="groups cards">
+        {
+          home.highlights.map((item) => (
+            <article class="group">
+              <a class="card-photo" href={item.href} tabindex="-1">
+                <Photo id={item.photo.id} alt={item.photo.alt} sizes="(min-width: 700px) 46vw, 100vw" bare />
+              </a>
+              <h3><a href={item.href}>{item.title}</a></h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <GuestServices heading={block2.heading} paragraphs={[block2.paragraphs[0]]} link />
+      <div class="wide-photo">
+        <Photo id={home.servicesPhoto.id} alt={home.servicesPhoto.alt} sizes="(min-width: 1100px) 1100px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="feature">
+        <div class="pair">
+          <Photo id={home.mistPhoto.id} alt={home.mistPhoto.alt} sizes="(min-width: 860px) 30vw, 60vw" />
+          <Photo id={home.gardenPhoto.id} alt={home.gardenPhoto.alt} sizes="(min-width: 860px) 20vw, 40vw" />
+        </div>
+        <div class="txt">
+          <div class="label">{home.gardenEyebrow}</div>
+          <h2>{home.gardenHeading}</h2>
+          {home.gardenText.map((paragraph) => <p>{paragraph}</p>)}
+          <p>
+            {home.gardenLinks.map((item, index) => (
+              <>
+                {index > 0 && ' · '}
+                <a class="more" href={item.href}>{item.label}</a>
+              </>
+            ))}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="feature rev">
+        <Photo id={home.gatheringsPhoto.id} alt={home.gatheringsPhoto.alt} sizes="(min-width: 860px) 48vw, 100vw" />
+        <div class="txt">
+          <div class="label">Gatherings</div>
+          <h2>{home.whoHeading}</h2>
+          <p>{home.whoLead}</p>
+        </div>
+      </div>
+      <div class="groups">
+        {
+          home.who.map((item) => (
+            <article class="group">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p style="margin-top:28px"><a class="more" href="/retreats/">{home.whoLink}</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="accel-collection">
+    <div class="wrap">
+      <div class="two">
+        <div class="head-block">
+          <div class="label">{collectionSection.label}</div>
+          <h2>{collectionSection.heading}</h2>
+        </div>
+        <div class="lead">
+          {collectionSection.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <p style="margin-top:24px"><Link class="btn btn-line ink" href={facts.links.collectionHome}>{collectionSection.cta}</Link></p>
+        </div>
+      </div>
+      <div class="wide-photo">
+        <Photo id={home.collectionPhoto.id} alt={home.collectionPhoto.alt} sizes="(min-width: 1100px) 1100px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

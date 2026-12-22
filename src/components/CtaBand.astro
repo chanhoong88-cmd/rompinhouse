@@ -1,0 +1,28 @@
+---
+import Link from './Link.astro';
+import { facts, whatsappHref } from '../content/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'One house, for your family or group.',
+  text = `Rompin House is booked as one house for one family or group. It sleeps ${facts.sleepsStandard} as standard, up to ${facts.sleepsMax} with floor mattresses. Message us on WhatsApp at ${facts.whatsappDisplay} for availability and rates, and a stay arranged around you.`,
+} = Astro.props;
+---
+
+<section class="band dark on-dark" aria-label="Enquire">
+  <div class="wrap two end">
+    <div class="head-block">
+      <div class="label">Enquire</div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="row">
+      <Link class="btn btn-wa" href={whatsappHref()}>WhatsApp us</Link>
+      <a class="btn btn-line" href="/book/">Booking details</a>
+    </div>
+  </div>
+</section>

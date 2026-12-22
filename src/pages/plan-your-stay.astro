@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import GuestServices from '../components/GuestServices.astro';
+import IncludedList from '../components/IncludedList.astro';
+import Link from '../components/Link.astro';
+import PageHero from '../components/PageHero.astro';
+import { plan } from '../content/plan';
+import { facts, whatsappHref } from '../content/site';
+import { seo } from '../content/seo';
+---
+
+<Base title={seo.plan.title} description={seo.plan.description} path={seo.plan.path} breadcrumb={plan.crumb}>
+  <PageHero crumb={plan.crumb} eyebrow={plan.eyebrow} title={plan.title} lede={plan.lede} />
+  <section class="band">
+    <div class="wrap">
+      <h2>{plan.gettingTitle}</h2>
+      <div class="lead prose" style="margin-top:18px">
+        {plan.getting.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <h2 style="margin-top:64px">{plan.packTitle}</h2>
+      <p class="lead" style="margin-top:16px">{plan.packIntro}</p>
+      <ul class="pack">
+        {plan.pack.map((item) => <li>{item}</li>)}
+      </ul>
+      <GuestServices id="guest-services" heading={plan.servicesHeading} paragraphs={plan.servicesLead} style="margin-top:64px" />
+      <IncludedList />
+      <h2 style="margin-top:64px">{plan.bookTitle}</h2>
+      <p class="lead" style="margin-top:16px">{plan.bookIntro}</p>
+      <ol class="seq">
+        {
+          plan.steps.map((step, index) => (
+            <li>
+              <b>{String(index + 1).padStart(2, '0')}</b>
+              <p>{step}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="row" style="margin-top:28px">
+        <Link class="btn btn-wa" href={whatsappHref()}>WhatsApp {facts.whatsappDisplay}</Link>
+        <Link class="btn btn-line ink" href={facts.links.availability}>Check availability</Link>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
